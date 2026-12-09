@@ -2,323 +2,320 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yihang Hu · Data Science</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yihang Hu</title>
+<meta name="description" content="Yihang Hu, data science at SUSTech. Building the tests that show whether a model does what its numbers claim, in gene regulation, public policy data and LLM agents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0a0f;
-    --surface: #12121a;
-    --border: #1e1e2e;
-    --accent: #7c6af7;
-    --accent2: #f7a76c;
-    --text: #e8e6f0;
-    --muted: #6b6880;
-    --serif: 'DM Serif Display', serif;
-    --mono: 'DM Mono', monospace;
-    --sans: 'DM Sans', sans-serif;
-  }
+:root{
+  --paper:#F4F6F3; --ink:#18212B; --soft:#55606B; --rule:#D3D9D3;
+  --model:#2E56D9; --measured:#C98A00; --miss:#C2412D;
+  --serif:'Newsreader',Georgia,'Songti SC',serif;
+  --sans:'Instrument Sans',-apple-system,'PingFang SC',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 1.125rem/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--model)}
+:focus-visible{outline:2px solid var(--model);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+header.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0 0;font-family:var(--sans);font-size:.92rem}
+header.top .me{font-weight:600}
+header.top nav{display:flex;gap:22px;color:var(--soft)}
+header.top nav a{text-decoration:none}
+header.top nav a:hover{color:var(--ink)}
 
-  html { scroll-behavior: smooth; }
+/* signature: an ocean drawn in characters behind the introduction.
+   original code; fish are glyph-filled silhouettes, the cursor leaves ripples. */
+.hero{position:relative;min-height:min(80vh,700px);display:flex;align-items:center;justify-content:center;padding:40px 0 80px;text-align:center}
+@font-face{font-family:'Geist Mono';src:url('fonts/geist-mono.ttf') format('truetype');font-weight:600;font-display:swap}
+.sea{position:absolute;top:-80px;bottom:-60px;left:50%;width:100vw;height:calc(100% + 140px);transform:translateX(-50%);z-index:0;display:block;font-family:'Geist Mono',monospace;filter:invert(1) hue-rotate(180deg) saturate(.48);opacity:.7;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.hero .card{position:relative;z-index:1;max-width:620px;padding:36px 40px 32px;background:rgba(244,246,243,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(24,33,43,.08);border-radius:20px}
+.hero .face{width:112px;height:112px;margin:0 auto 18px;display:block;border-radius:50%;background:#E3E9FB}
+.hero h1{font-weight:500;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.015em}
+.hero h1 .zh{font-family:'Songti SC','Noto Serif SC',serif;font-weight:400;font-size:.55em;color:var(--soft);margin-left:.35em;letter-spacing:.05em}
+.hero .role{margin-top:12px;font-family:var(--sans);font-size:1rem;color:var(--soft)}
+.hero .line{margin:18px auto 0;max-width:30em;font-size:1.2rem;line-height:1.5}
+.links{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;font-family:var(--sans);font-size:.92rem}
+.links a{text-decoration:none;border:1px solid var(--rule);background:rgba(255,255,255,.7);border-radius:999px;padding:7px 16px}
+.links a:hover{border-color:var(--ink)}
+.links a.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hint{position:absolute;z-index:1;bottom:22px;left:0;right:0;text-align:center;font-family:var(--sans);font-size:.8rem;color:var(--soft)}
+header.top{position:relative;z-index:2}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-family:var(--sans);font-size:.88rem;list-style:none}
+.interests li{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;background:#fff}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-weight: 300;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
+section{padding:64px 0;border-top:1px solid var(--rule)}
+section > h2{font-family:var(--sans);font-weight:600;font-size:1rem;margin-bottom:28px}
 
-  /* ── Grid Background ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 60px 60px;
-    opacity: 0.4;
-    pointer-events: none;
-    z-index: 0;
-  }
+/* research: claim vs check */
+.study{display:grid;grid-template-columns:220px 1fr;gap:12px 40px;padding:28px 0;border-top:1px solid var(--rule)}
+.study:first-of-type{border-top:0;padding-top:0}
+.study .meta{font-family:var(--sans);font-size:.88rem;color:var(--soft);line-height:1.5}
+.study .meta .field{color:var(--ink);font-weight:500;display:block;margin-bottom:4px}
+.study h3{font-weight:500;font-size:1.5rem;line-height:1.2;letter-spacing:-.01em;max-width:28em}
+.study .venue{font-style:italic;color:var(--soft);margin-top:4px}
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.cc div{padding:14px 16px;font-size:1rem;line-height:1.5}
+.cc div + div{border-left:1px solid var(--rule)}
+.cc .k{display:block;font-family:var(--sans);font-size:.8rem;font-weight:600;margin-bottom:4px}
+.cc .claim .k{color:var(--model)} .cc .check .k{color:var(--measured)}
+.study .more{margin-top:12px;font-family:var(--sans);font-size:.92rem;display:flex;gap:18px;flex-wrap:wrap}
 
-  /* ── Nav ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 3rem;
-    background: rgba(10,10,15,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 40px}
+.proj article img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;background:#e6eae5;display:block;margin-bottom:12px}
+.proj h3{font-weight:500;font-size:1.2rem}
+.proj p{color:var(--soft);font-size:1rem;margin-top:4px}
+.proj .more{font-family:var(--sans);font-size:.88rem;margin-top:8px}
 
-  .nav-logo {
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    color: var(--accent);
-    letter-spacing: 0.05em;
-  }
+.cols{display:grid;grid-template-columns:220px 1fr;gap:40px}
+.cols p{max-width:36em}
+.cols p + p{margin-top:14px}
+.avatar{width:100%;max-width:200px;height:auto;display:block;border-radius:50%;background:radial-gradient(circle at 50% 55%,#E3E9FB 0 62%,transparent 63%)}
+.timeline{list-style:none;font-size:1rem}
+.timeline li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--rule)}
+.timeline li:first-child{border-top:0}
+.timeline .when{font-family:var(--sans);font-size:.88rem;color:var(--soft);padding-top:2px}
+footer{padding:40px 0 60px;font-family:var(--sans);font-size:.85rem;color:var(--soft);border-top:1px solid var(--rule)}
+.todo{background:#FFF1C9;border-radius:3px;padding:0 4px}
 
-  .nav-links { display: flex; gap: 2rem; }
-  .nav-links a {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); }
+@media (max-width:820px){
+  .hero{min-height:calc(100svh - 64px);padding:180px 0 52px;align-items:flex-end}
+  .hero .card{padding:22px 18px 20px;margin:0 -8px;background:rgba(244,246,243,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .hero .face{width:84px;height:84px;margin-bottom:12px}
+  .hint{bottom:16px}
+  .hero .line{font-size:1.08rem}
+  .study,.cols{grid-template-columns:1fr;gap:8px}
+  .cc{grid-template-columns:1fr}
+  .cc div + div{border-left:0;border-top:1px solid var(--rule)}
+  .proj{grid-template-columns:1fr}
+  header.top nav{gap:14px}
+  .timeline li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){.switch button{transition:none}}
 
-  /* ── Hero ── */
-  .hero {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 0 3rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
+/* ===== v7: ultramarine grain, retro print ===== */
+:root{
+  --paper:#2A31A0; --deep:#191E6E; --ink:#F3ECDF; --soft:#B7BBE8; --rule:rgba(243,236,223,.2);
+  --model:#F0A49B; --measured:#E8BE62; --miss:#E0524A; --lip:#C9303A; --blush:#EFB7AE;
+}
+html{background:var(--deep)}
+body{background:radial-gradient(120% 90% at 50% 18%,#3540B4 0,#2A31A0 38%,#1E2479 78%,#171C62 100%) fixed;color:var(--ink)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.42;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='turbulence' baseFrequency='.55' numOctaves='1' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .92 0 0 0 0 1 0 0 0 9 -7.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
+a{text-decoration-color:var(--rule)}
+a:hover{text-decoration-color:var(--blush)}
+:focus-visible{outline-color:var(--blush)}
+::selection{background:var(--lip);color:var(--ink)}
 
-  .hero-inner { max-width: 720px; }
+header.top{align-items:center}
+header.top .me{font-family:var(--serif);font-weight:400;font-size:1.25rem;letter-spacing:.005em}
+header.top nav{gap:8px;color:var(--ink)}
+header.top nav a{border:1px solid var(--rule);border-radius:999px;padding:5px 13px;font-size:.8rem}
+header.top nav a:hover{border-color:var(--ink);color:var(--ink)}
 
-  .hero-tag {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .hero-tag::before {
-    content: '';
-    display: block;
-    width: 2rem;
-    height: 1px;
-    background: var(--accent);
-  }
+.sea{filter:none;mix-blend-mode:screen;opacity:.5;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero .card{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:24px 20px}
+.hero .card::before{content:"";position:absolute;inset:-40px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(25,30,110,.85),rgba(25,30,110,.5) 60%,transparent);pointer-events:none}
+.hero .face{width:132px;height:132px;background:var(--ink);box-shadow:0 0 0 6px rgba(243,236,223,.12),0 0 0 7px var(--rule);filter:sepia(.15)}
+.hero h1{font-weight:400;font-size:clamp(2.8rem,6.4vw,4.8rem);letter-spacing:-.02em;line-height:1}
+.hero h1 .zh{color:var(--blush)}
+.hero .role{color:var(--soft)}
+.hero .line{font-style:italic;font-size:1.3rem;color:var(--ink)}
+.links a{background:transparent;border-color:rgba(243,236,223,.45);color:var(--ink)}
+.links a:hover{border-color:var(--ink);background:rgba(243,236,223,.08)}
+.links a.primary{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.links a.primary:hover{background:#fff}
+.hint{color:var(--soft);font-style:italic;font-family:var(--serif);font-size:.95rem}
+.todo{background:var(--measured);color:#1B1F5E}
+.links a .todo{background:none;color:inherit}
 
-  h1 {
-    font-family: var(--serif);
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    line-height: 1.05;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.02em;
-  }
+section{border-top-color:var(--rule)}
+section > h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:2rem;letter-spacing:-.01em;color:var(--blush)}
+.study,.timeline li,footer{border-top-color:var(--rule)}
+.study .meta,.timeline .when,footer,.proj p{color:var(--soft)}
+.study .meta .field{color:var(--ink)}
+.study h3{font-weight:400}
+.study .venue{color:var(--soft)}
+.cc{background:rgba(15,19,80,.35);border-color:var(--rule);border-radius:10px}
+.cc div + div{border-left-color:var(--rule)}
+.interests li{background:transparent;border-color:var(--rule)}
+.proj article img{border-radius:6px;background:#1E2479;filter:saturate(.85) contrast(1.02)}
+.avatar{background:radial-gradient(circle at 50% 55%,var(--ink) 0 62%,transparent 63%)}
+@media (max-width:820px){
+  header.top{flex-wrap:wrap;gap:10px}
+  header.top nav{gap:6px}
+  header.top nav a{padding:4px 10px;font-size:.76rem}
+  .hero .card{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px 4px}
+  .hero .card::before{inset:-30px -30px}
+  .hero .face{width:96px;height:96px}
+  .cc div + div{border-top-color:var(--rule)}
+}
 
-  h1 em {
-    font-style: italic;
-    color: var(--accent2);
-  }
+/* v8: painted shapes + dust */
+.paint{position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:100vw;height:calc(100% + 140px);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.hero .card::before{background:radial-gradient(closest-side,rgba(25,30,110,.55),rgba(25,30,110,.25) 60%,transparent)}
+body::before{opacity:.75}
+body::after{opacity:.55}
+.dust{position:fixed;inset:0;pointer-events:none;z-index:48;opacity:.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35' numOctaves='1' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .93 0 0 0 14 -12.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E")}
+@media (max-width:820px){.paint{top:-170px;width:240vw;height:calc(100% + 210px)}}
 
-  .hero-desc {
-    font-size: 1.05rem;
-    color: var(--muted);
-    max-width: 520px;
-    margin-bottom: 2.5rem;
-    line-height: 1.8;
-  }
-
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.85rem 1.75rem;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
-    transition: opacity 0.2s, transform 0.2s;
-    border-radius: 2px;
-  }
-  .hero-cta:hover { opacity: 0.85; transform: translateY(-1px); }
-
-  /* ── Section ── */
-  section {
-    position: relative;
-    z-index: 1;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 6rem 3rem;
-  }
-
-  .section-label {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--accent);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  h2 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin-bottom: 3rem;
-    letter-spacing: -0.01em;
-  }
-
-  /* ── Blog Card ── */
-  .blog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .blog-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 2rem;
-    text-decoration: none;
-    color: var(--text);
-    display: block;
-    transition: border-color 0.2s, transform 0.2s;
-    border-radius: 4px;
-  }
-  .blog-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-  }
-
-  .card-tag {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    color: var(--accent2);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-  }
-
-  .card-title {
-    font-family: var(--serif);
-    font-size: 1.4rem;
-    line-height: 1.25;
-    margin-bottom: 0.75rem;
-  }
-
-  .card-desc {
-    font-size: 0.88rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  .card-date {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--muted);
-    margin-top: 1.5rem;
-    opacity: 0.6;
-  }
-
-  /* ── Divider ── */
-  hr {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0 3rem;
-  }
-
-  /* ── Footer ── */
-  footer {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 3rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    border-top: 1px solid var(--border);
-  }
-
-  /* ── Fade In ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .hero-inner > * {
-    animation: fadeUp 0.7s ease both;
-  }
-  .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
-  .hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
-  .hero-inner > *:nth-child(3) { animation-delay: 0.3s; }
-  .hero-inner > *:nth-child(4) { animation-delay: 0.4s; }
+.study > div{min-width:0}
+section > h2.sub{margin-top:44px}
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="nav-logo">yihang.hu</div>
-  <div class="nav-links">
-    <a href="#blog">Blog</a>
-    <a href="#about">About</a>
-    <a href="https://github.com/YihangHu2004" target="_blank">GitHub</a>
-  </div>
-</nav>
+<div class="dust" aria-hidden="true"></div>
+<div class="wrap">
+<header class="top">
+  <span class="me">Yihang Hu</span>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#cv">CV</a></nav>
+</header>
 
 <div class="hero">
-  <div class="hero-inner">
-    <div class="hero-tag">SUSTech · Data Science</div>
-    <h1>Yihang Hu<br><em>Data &amp; ML</em></h1>
-    <p class="hero-desc">
-      Student researcher at SUStech exploring machine learning,
-      big data systems, and statistical analysis. Writing about what I build and learn.
-    </p>
-    <a href="#blog" class="hero-cta">Read the Blog →</a>
+  <svg class="paint" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="38"/><feGaussianBlur stdDeviation="1.2"/></filter>
+      <filter id="soft"><feGaussianBlur stdDeviation="60"/></filter>
+      <radialGradient id="hair" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="#2B2E9C"/><stop offset=".6" stop-color="#1D2079"/><stop offset="1" stop-color="#141660"/></radialGradient>
+      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A63D6" stop-opacity=".55"/><stop offset=".5" stop-color="#5A63D6" stop-opacity="0"/></linearGradient>
+    </defs>
+    <ellipse cx="820" cy="470" rx="380" ry="250" fill="#EBA9A4" opacity=".28" filter="url(#soft)"/>
+    <ellipse cx="1180" cy="760" rx="160" ry="110" fill="#C9303A" opacity=".22" filter="url(#soft)"/>
+    <g filter="url(#rough)">
+      <path d="M-80 -60 L760 -60 C690 40 600 90 560 210 C520 330 600 430 520 560 C450 670 300 700 250 820 C215 905 240 980 200 1060 L-80 1060 Z" fill="url(#hair)"/>
+      <path d="M-80 -60 L760 -60 C690 40 600 90 560 210 C520 330 600 430 520 560 C450 670 300 700 250 820 C215 905 240 980 200 1060 L-80 1060 Z" fill="url(#sheen)"/>
+      <path d="M1680 120 C1500 160 1420 260 1430 380 C1440 520 1560 560 1540 700 C1525 800 1440 860 1470 1060 L1680 1060 Z" fill="url(#hair)" opacity=".9"/>
+    </g>
+  </svg>
+  <canvas class="sea" id="sea" aria-hidden="true"></canvas>
+  <div class="card">
+    <img class="face" src="img/avatar.svg" alt="Line drawing of Yihang Hu in a sweater" width="112" height="112">
+    <h1>Yihang Hu<span class="zh" lang="zh">胡一航</span></h1>
+    <p class="role">Data science undergraduate at SUSTech, applying to graduate programs for fall 2027</p>
+    <p class="line">I build the tests that show whether a model does what its numbers claim, checked against real measurements, in gene regulation, public policy data and LLM agents.</p>
+    <div class="links">
+      <a class="primary" href="mailto:yihanghu2004@gmail.com">Email me</a>
+      <a href="https://github.com/YihangHu2004">GitHub</a>
+      <a href="cv/CV_Yihang_Hu.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    </div>
   </div>
 </div>
 
-<hr>
-
-<section id="blog">
-  <div class="section-label">Writing</div>
-  <h2>Latest Posts</h2>
-  <div class="blog-grid">
-
-    <a class="blog-card" href="survival-analysis.html">
-      <div class="card-tag">Big Data · Statistics</div>
-      <div class="card-title">Survival Analysis for Customer Churn with PySpark</div>
-      <p class="card-desc">
-        Applying Kaplan-Meier, Cox Proportional Hazards, and AFT models
-        to IBM Telco data to predict churn and compute customer lifetime value.
-      </p>
-      <div class="card-date">April 2026</div>
-    </a>
-
+<section id="about">
+  <h2>About</h2>
+  <div class="cols">
+    <div class="meta" style="font-family:var(--sans);font-size:.88rem;color:var(--soft)">Shenzhen, China<br>yihanghu2004@gmail.com</div>
+    <div>
+      <p>I'm a final-year data science student at the Southern University of Science and Technology (SUSTech) in Shenzhen, and spent fall 2026 as an exchange student at UC San Diego.</p>
+      <p>My projects come from different fields but start from the same question: a model scores well, but does it do the job it was built for? I design a test against real measurements that answers that, then work on whatever the test exposes.</p>
+      <p>In practice, that meant showing that a standard miRNA benchmark rewards a simple seed-match shortcut and building a better one; checking a federal energy-burden map against utility arrears records to find who it misses; and making an LLM research agent back every claim with a stored source. Every study comes with code that regenerates its numbers.</p>
+      <ul class="interests" aria-label="Research interests"><li>Computational biology</li><li>AI for science</li><li>Trustworthy LLM agents</li><li>Model evaluation</li></ul>
+    </div>
   </div>
 </section>
 
-<hr>
+<section id="research">
+  <h2>Research</h2>
 
-<section id="about">
-  <div class="section-label">About</div>
-  <h2>Who I Am</h2>
-  <p style="max-width:600px; color: var(--muted); font-size:1rem; line-height:1.9;">
-    I'm a student at SUSTech (Southern University of Science and Technology) studying data science, with hands-on experience
-    in ML engineering, distributed computing with PySpark, and statistical modeling.
-    I enjoy building systems that turn messy data into clear insights.
-  </p>
+  <div class="study">
+    <div class="meta"><span class="field">Computational biology</span>Shenzhen University of Advanced Technology<br>with Prof. Caizhi Liao<br>Jun – Sep 2026</div>
+    <div>
+      <h3>Beyond Binding: Defining and Benchmarking Site-Level Perturbation Response in miRNA Target-Site Predictors</h3>
+      <p class="venue">Y. Hu, C. Liao. Preprint on bioRxiv.</p>
+      <div class="cc">
+        <div class="claim"><span class="k">The usual measure</span>Can a predictor tell a binding site from a non-binding one?</div>
+        <div class="check"><span class="k">The test I built</span>Whether its score changes the right way when the site is mutated, for seven predictors against three experimental resources. Conventional metrics mostly rewarded a shortcut: a plain seed-match lookup reaches 0.950 concordance. After controlling for it, no predictor was strong on all four capabilities.</div>
+      </div>
+      <div class="more"><a href="https://github.com/YihangHu2004/mirna-perturbation-benchmark">Code and frozen results</a><a href="https://doi.org/10.5281/zenodo.24747041">Zenodo</a></div>
+    </div>
+  </div>
+
+  <div class="study">
+    <div class="meta"><span class="field">Policy data</span>UC San Diego<br>with Prof. Emily Aiken<br>Sep – Dec 2026</div>
+    <div>
+      <h3>Who Does the Energy-Burden Map Miss? Auditing the Federal LEAD Tool with Utility Arrears Records</h3>
+      <p class="venue">Y. Hu. Independent research paper, DSC 190.</p>
+      <div class="cc">
+        <div class="claim"><span class="k">The usual measure</span>Modeled energy burden: the map targets the 20% of census tracts where it is highest.</div>
+        <div class="check"><span class="k">The test I built</span>Checked against utility arrears records, that screen misses 52% of high-arrears tracts across 2,810 Southern California Edison tracts, and misses some communities more (61% vs 44%). Ranking by income alone cuts the miss rate to 34%.</div>
+      </div>
+      <div class="more"><a href="https://github.com/YihangHu2004/who-does-the-energy-burden-map-miss">Replication code</a><a href="#">Paper (on request)</a></div>
+    </div>
+  </div>
+
+  <div class="study">
+    <div class="meta"><span class="field">Trustworthy LLM agents</span>SUSTech<br>with Prof. Linyi Yang<br>Apr – Jun 2026</div>
+    <div>
+      <h3>DeepClaw: a research agent that has to show its sources</h3>
+      <p class="venue">Course research project, project lead.</p>
+      <div class="cc">
+        <div class="claim"><span class="k">The usual measure</span>Does the literature review and research plan read well?</div>
+        <div class="check"><span class="k">The test I built</span>Every material claim must point to a stored source excerpt before a stage can pass. In a 5-paper pilot, 4.2% of claims were unsupported, against 10.1% for a plain LLM.</div>
+      </div>
+      <div class="more"><a href="https://github.com/YihangHu2004/openclaw-deepclaw">GitHub</a><a href="https://github.com/YihangHu2004/openclaw-deepclaw#quick-start">Quick start</a></div>
+    </div>
+  </div>
 </section>
 
-<footer>
-  © 2026 Yihang Hu · Built with GitHub Pages
-</footer>
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="proj">
+    <article>
+      <img src="img/scissors.gif" alt="Live-wire contour snapping to the edge of a coffee cup" loading="lazy">
+      <h3>Intelligent Scissors</h3>
+      <p>Live-wire image segmentation in plain Java: click a few points and the cut follows the object's edges. A lazy, resumable Dijkstra search cut click-to-wire latency on 4 MP images from 1.74 s to 63 ms. With Prof. Peng Yang.</p>
+      <div class="more"><a href="https://github.com/YihangHu2004/Intelligent-Scissors">GitHub</a></div>
+    </article>
+    <article>
+      <img src="img/rl.gif" alt="Three reinforcement learning agents balancing a pole under sensor noise" loading="lazy">
+      <h3>DQN vs PPO vs A2C, with noise and five seeds</h3>
+      <p>Three deep RL agents written from scratch and compared across seeds, sensor noise and a harder task. One lucky run can make the wrong algorithm look best. Team of three; I owned PPO. With Prof. Fang Kong.</p>
+      <div class="more"><a href="https://github.com/YihangHu2004/cartpole">GitHub</a></div>
+    </article>
+    <article>
+      <h3>Meteorite image classification</h3>
+      <p>A ResNet-101 and ViT-B/16 hybrid, with background masking and 211 mined hard negatives to stop it from predicting from the background. Kaggle F1 0.835. With Prof. Hongxin Wei.</p>
+      <div class="more"><a href="https://github.com/YihangHu2004/DeepLearning-meteorite-identification">GitHub</a></div>
+    </article>
+    <article>
+      <h3>Multi-agent tutoring system</h3>
+      <p>An LLM tutor built from an orchestrator, a tutor and an evaluator agent, fine-tuned with synthesized SFT data, DPO and LoRA. NLP capstone with Prof. Guanhua Chen.</p>
+    </article>
+    <article>
+      <h3>High-frequency factors on Hadoop</h3>
+      <p>A MapReduce pipeline for stock factor computation with custom secondary sorting and byte-level comparators, about 30% less CPU. With Prof. Peng Yang.</p>
+    </article>
+    <article>
+      <h3>Survival analysis for customer churn</h3>
+      <p>Kaplan-Meier, Cox and AFT models in PySpark, written up as a blog post.</p>
+      <div class="more"><a href="survival-analysis.html">Read the post</a></div>
+    </article>
+  </div>
+</section>
 
+<section id="cv">
+  <h2>Education</h2>
+  <ul class="timeline">
+    <li><span class="when">2023 – 2027</span><span>B.S. in Data Science and Big Data Technology, Southern University of Science and Technology (SUSTech). GPA 3.80/4.0.</span></li>
+    <li><span class="when">Fall 2026</span><span>Exchange student, University of California, San Diego.</span></li>
+    <li><span class="when">Summer 2025</span><span>Exchange student, University of California, Berkeley. GPA 3.85/4.0.</span></li>
+  </ul>
+  <h2 class="sub">Honors</h2>
+  <ul class="timeline">
+    <li><span class="when">2023–24, 2024–25, 2025–26</span><span>Outstanding Student Scholarship, SUSTech (three academic years).</span></li>
+  </ul>
+</section>
+
+<footer>Yihang Hu, 2026.</footer>
+</div>
+
+<script src="js/sea.js"></script>
 </body>
 </html>
