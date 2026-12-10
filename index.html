@@ -3,298 +3,373 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yihang Hu</title>
-<meta name="description" content="Yihang Hu, data science at SUSTech. Building the tests that show whether a model does what its numbers claim, in gene regulation, public policy data and LLM agents.">
+<title>Yihang Hu (academic demo)</title>
+<meta name="description" content="Yihang Hu, data science undergraduate at SUSTech. I build the tests that show whether a model does what its numbers claim, in gene regulation, public policy data and LLM agents.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yihang Hu">
+<meta property="og:description" content="Data science at SUSTech. Tests that check whether a model does what its numbers claim.">
+<meta property="og:url" content="https://yihanghu.me/">
+<meta property="og:image" content="https://yihanghu.me/img/avatar.svg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Geist Mono';src:url('fonts/geist-mono.ttf') format('truetype');font-weight:600;font-display:swap}
 :root{
-  --ground:#5A62CC; --deep:#4148A8; --ink:#F1EADD; --soft:rgba(241,234,221,.75); --faint:rgba(241,234,221,.55);
-  --rule:rgba(241,234,221,.22); --blush:#ECB8AC; --lip:#C9303A;
-  --display:'Instrument Serif','Times New Roman',serif;
-  --serif:'Newsreader',Georgia,'Songti SC',serif;
-  --mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --paper:#F7F8F6; --card:#FFFFFF; --ink:#18212B; --soft:#4F5A66; --faint:#7D868F;
+  --rule:#DDE2DC; --blue:#2E56D9; --blue-bg:#EAF0FD; --gold:#A87200; --gold-bg:#FBF3DF;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--deep)}
-body{background:radial-gradient(130% 100% at 62% 10%,#6E76DA 0,var(--ground) 45%,#4C54B8 85%,var(--deep) 100%) fixed;color:var(--ink);font:400 1.08rem/1.6 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:clip}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.5;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.dust{position:fixed;inset:0;pointer-events:none;z-index:48;opacity:.55;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35' numOctaves='1' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .93 0 0 0 14 -12.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E")}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:1px solid var(--blush);outline-offset:4px}
-::selection{background:var(--lip);color:var(--ink)}
-em{font-style:italic;color:var(--blush)}
-.mono{font:600 .66rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.pad{padding-left:clamp(20px,3.2vw,48px);padding-right:clamp(20px,3.2vw,48px)}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
 
-/* top bar */
-.top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding-top:24px}
-.top .me{font:400 1.3rem/1 var(--display)}
-.top nav{display:flex;gap:6px;align-items:center}
-.top nav a{border:1px solid var(--rule);border-radius:999px;padding:5px 12px}
-.top nav a:hover{border-color:var(--ink)}
-.top nav a.on{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px 40px;display:grid;grid-template-columns:250px 1fr;gap:64px}
 
-/* first screen */
-.hero{position:relative;min-height:100svh;margin-top:-58px;padding-top:58px;display:grid;grid-template-columns:1fr minmax(300px,360px);gap:40px;align-items:end;padding-bottom:40px}
-.paint,.sea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.paint{z-index:0;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
-@font-face{font-family:'Geist Mono';src:url('fonts/geist-mono.ttf') format('truetype');font-weight:600}
-.sea{z-index:1;display:block;font-family:'Geist Mono',monospace;mix-blend-mode:screen;opacity:.42;pointer-events:auto}
-.hero > :not(.paint):not(.sea){position:relative;z-index:2}
-.intro{align-self:end;padding-bottom:8px}
-.intro .face{width:84px;height:84px;border-radius:50%;background:var(--ink);display:block;margin-bottom:22px;box-shadow:0 0 0 5px rgba(241,234,221,.1)}
-.intro h1{font:400 clamp(4.2rem,11vw,10.5rem)/.86 var(--display);letter-spacing:-.025em}
-.intro .zh{display:inline-block;margin-top:18px;font:400 1.25rem/1 'Songti SC','Noto Serif SC',serif;letter-spacing:.2em;color:var(--blush)}
-.intro .role{margin-top:14px;color:var(--soft);max-width:30em}
-.intro .links{margin-top:22px;display:flex;gap:6px;flex-wrap:wrap}
-.intro .links a{border:1px solid var(--rule);border-radius:999px;padding:7px 14px}
-.intro .links a:hover{border-color:var(--ink)}
-.intro .links a.fill{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+/* sidebar */
+.side{position:sticky;top:24px;align-self:start;margin-top:-86px}
+.side .face{width:160px;height:160px;border-radius:50%;background:#E3E9FB;display:block;border:6px solid var(--paper);box-shadow:0 14px 30px -12px rgba(18,21,82,.45);position:relative;z-index:2}
+main{padding-top:48px}
+.side h1{font:600 30px/1.15 var(--serif);margin-top:20px;letter-spacing:-.01em}
+.side .zh{display:block;color:var(--soft);font-size:15px;margin-top:2px;letter-spacing:.12em}
+.side .role{color:var(--soft);font-size:15px;margin-top:12px;line-height:1.5}
+.side ul{list-style:none;margin-top:20px;font-size:14.5px;border-top:1px solid var(--rule);padding-top:16px}
+.side li{display:flex;gap:10px;align-items:center;padding:4px 0;color:var(--soft)}
+.side li svg{width:16px;height:16px;flex:none;color:var(--faint)}
+.side nav{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px;display:flex;flex-direction:column;font-size:14.5px}
+.side nav a{color:var(--soft);padding:3px 0}
+.side nav a:hover{color:var(--blue)}
 
-.index{align-self:end;padding-bottom:8px}
-.index .tag{font:italic 400 1.42rem/1.28 var(--serif)}
-.index .head{display:flex;justify-content:space-between;margin:26px 0 6px;color:var(--faint)}
-.index ol{list-style:none;border-top:1px solid var(--rule)}
-.index li a{display:grid;grid-template-columns:28px 1fr 10px;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
-.index li .n{color:var(--faint)}
-.index li .dot{width:7px;height:7px;border-radius:50%;border:1px solid var(--soft)}
-.index li a:hover .dot{background:var(--blush);border-color:var(--blush)}
-.index li a:hover{color:var(--blush)}
-.index .mail{display:block;margin-top:22px;color:var(--soft)}
+/* main */
+main{min-width:0}
+.cover{position:relative;height:290px;overflow:hidden;isolation:isolate;background:radial-gradient(120% 140% at 25% 0%,#5361DA 0%,#2F39AC 38%,#1B2072 72%,#121552 100%)}
+.cover .sea{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:'Geist Mono',monospace;z-index:1;opacity:.95}
+.cover .whale{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.cover .rays{position:absolute;inset:-20% -10% 0;z-index:0;filter:blur(20px);mix-blend-mode:screen;pointer-events:none}
+.cover .rays i{position:absolute;top:-10%;width:14%;height:130%;background:linear-gradient(180deg,rgba(255,228,200,.45),rgba(255,228,200,0) 75%);transform-origin:top center;animation:sway 14s ease-in-out infinite alternate}
+.cover .rays i:nth-child(1){left:8%;transform:rotate(16deg);animation-duration:13s}
+.cover .rays i:nth-child(2){left:30%;width:8%;transform:rotate(9deg);animation-duration:17s;opacity:.7}
+.cover .rays i:nth-child(3){left:52%;width:12%;transform:rotate(-3deg);animation-duration:15s}
+.cover .rays i:nth-child(4){left:74%;width:7%;transform:rotate(-11deg);animation-duration:19s;opacity:.6}
+.cover .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.cover::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,40,0) 55%,rgba(8,10,40,.35)),radial-gradient(130% 100% at 50% 30%,transparent 60%,rgba(8,10,40,.4))}
+.cover-line{position:absolute;z-index:5;right:max(32px,calc((100% - 1120px)/2 + 32px));bottom:30px;margin:0;font:italic 500 34px/1.1 var(--serif);letter-spacing:-.01em;color:#F4EEE3;text-shadow:0 2px 20px rgba(10,12,50,.55);pointer-events:none}
+.cover-line em{color:#F2C46B}
+@keyframes sway{from{translate:-3% 0;opacity:.55}to{translate:4% 0;opacity:1}}
+.wrap{position:relative;z-index:1}
+.lede{font:italic 500 24px/1.4 var(--serif);color:var(--ink);max-width:30ch;margin-bottom:18px}
 
-/* sections */
-section{position:relative;z-index:2;padding-top:110px}
-.label{display:flex;justify-content:space-between;color:var(--faint);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:44px}
-.about{display:grid;grid-template-columns:minmax(220px,1fr) 2.2fr;gap:48px}
-.about dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-content:start}
-.about dt{color:var(--faint)}
-.about dd{color:var(--ink)}
-.about .body p{font:400 clamp(1.25rem,1.9vw,1.6rem)/1.45 var(--serif);max-width:34em}
-.about .body p + p{margin-top:.9em}
-.about .body p:first-child{font-family:var(--display);font-size:clamp(1.7rem,2.8vw,2.4rem);line-height:1.18}
+section{margin-bottom:52px}
+h2{font:600 22px/1.2 var(--serif);padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+p+p{margin-top:14px}
+.about p{max-width:68ch}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.split{position:relative;margin:0 0 26px;border-radius:16px;overflow:hidden;isolation:isolate;box-shadow:0 30px 60px -34px rgba(16,19,74,.5)}
+.sky{position:relative;height:210px;background:linear-gradient(180deg,#C9D3E3 0%,#E6DCD8 55%,#F3D2C1 82%,#F6C9AE 100%);overflow:hidden}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.9);box-shadow:0 0 18px 4px rgba(255,236,214,.9)}
+.sky-k,.sea-k{position:absolute;left:28px;top:22px;margin:0!important;font:600 10.5px 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.sky-k{color:rgba(24,33,43,.55)}
+.sky-num{position:absolute;right:9%;bottom:-6px;margin:0!important;font:500 120px/1 var(--serif);letter-spacing:-.03em;color:#18212B}
+.sky-cap{position:absolute;left:28px;bottom:22px;margin:0!important;font-size:14px;color:rgba(24,33,43,.7);max-width:22ch}
+.sea-half{position:relative;height:250px;background:radial-gradient(130% 120% at 70% 0%,#4F5BD6 0%,#2E37A8 40%,#1A1F6E 75%,#10134A 100%);overflow:hidden}
+.refl{position:absolute;z-index:3;right:9%;top:200px;bottom:auto;transform:scaleY(-1);transform-origin:center;pointer-events:none;color:#F2C46B;opacity:.3;filter:blur(2px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);animation:ripple 5s ease-in-out infinite alternate}
+@keyframes ripple{from{transform:scaleY(-1) skewX(-3deg) translateX(-4px)}to{transform:scaleY(-1.04) skewX(3deg) translateX(4px)}}
+.sea-half canvas{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:'Geist Mono',monospace;z-index:1;mix-blend-mode:screen}
+.sea-k{color:rgba(244,238,227,.6);z-index:4}
+.sea-l{position:absolute;z-index:4;left:28px;bottom:24px;margin:0!important;font:italic 500 26px/1.25 var(--serif);color:#F4EEE3;text-shadow:0 2px 18px rgba(10,12,50,.6)}
+.rays{position:absolute;inset:-10% -10% 0;z-index:0;filter:blur(18px);mix-blend-mode:screen;pointer-events:none}
+.rays i{position:absolute;top:-10%;width:16%;height:120%;background:linear-gradient(180deg,rgba(255,226,200,.42),rgba(255,226,200,0) 70%);transform-origin:top center;animation:sway 14s ease-in-out infinite alternate}
+.rays i:nth-child(1){left:12%;transform:rotate(14deg);animation-duration:13s}
+.rays i:nth-child(2){left:34%;width:9%;transform:rotate(8deg);animation-duration:17s;opacity:.7}
+.rays i:nth-child(3){left:55%;width:13%;transform:rotate(-4deg);animation-duration:15s}
+.rays i:nth-child(4){left:76%;width:7%;transform:rotate(-12deg);animation-duration:19s;opacity:.6}
+@keyframes sway{from{translate:-3% 0;opacity:.55}to{translate:4% 0;opacity:1}}
+.motes{position:absolute;inset:0;z-index:2;pointer-events:none}
+.motes b{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,240,215,.9),rgba(255,240,215,0) 70%);animation:drift linear infinite}
+@keyframes drift{from{transform:translate3d(0,20px,0)}to{transform:translate3d(-30px,-300px,0)}}
+.grain{position:absolute;inset:0;bottom:auto;height:460px;z-index:5;pointer-events:none;opacity:.2;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.split figcaption{background:var(--card);border:1px solid var(--rule);border-top:0;border-radius:0 0 16px 16px;padding:14px 20px;font-size:15px;line-height:1.55;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.rays i,.motes b{animation:none}}
+.interests span{font-size:13.5px;padding:3px 11px;border-radius:999px;background:var(--blue-bg);color:#1F3FA8}
 
-.study{display:grid;grid-template-columns:minmax(260px,1fr) 1.45fr;gap:48px;padding:0 0 72px}
-.study + .study{padding-top:56px;border-top:1px solid var(--rule)}
-.study h3{font:400 clamp(3rem,6.4vw,5.6rem)/.92 var(--display);letter-spacing:-.02em}
-.study dl{display:grid;grid-template-columns:72px 1fr;gap:6px 14px;margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);max-width:330px}
-.study dt{color:var(--faint)}
-.study .full{font:400 1.3rem/1.35 var(--serif)}
-.study .venue{margin-top:6px;color:var(--soft);font-style:italic}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
-.pair .mono{display:block;color:var(--blush);margin-bottom:8px}
-.pair .test .mono{color:#E9C97A}
-.pair p{font-size:1.02rem;line-height:1.55}
-.more{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
-.more a{border:1px solid var(--rule);border-radius:999px;padding:6px 12px}
-.more a:hover{border-color:var(--ink)}
 
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 22px}
-.tile{display:block}
-.tile .pic{aspect-ratio:4/3;border-radius:2px;overflow:hidden;background:var(--deep);display:flex;align-items:flex-end;padding:18px}
-.tile img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
-.tile .pic:has(img){padding:0}
-.tile .pic .word{font:italic 400 clamp(2.4rem,4vw,3.4rem)/1 var(--display);color:var(--blush)}
-.tile .cap{display:grid;grid-template-columns:24px 1fr auto;gap:8px;margin-top:12px;padding-top:8px;border-top:1px solid var(--rule)}
-.tile .cap .n,.tile .cap .y{color:var(--faint)}
-.tile p{margin-top:8px;font-size:.95rem;line-height:1.5;color:var(--soft)}
-a.tile:hover .cap{color:var(--blush)}
+/* publications */
+.pub{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pub:first-of-type{padding-top:4px}
+.badge{align-self:start;text-align:center;font:600 11.5px/1 'Geist Mono',monospace;letter-spacing:.04em;padding:6px 4px;border-radius:4px;background:var(--blue);color:#fff}
+.badge.alt{background:var(--soft)}
+.pub p+p{margin-top:2px}
+.pub .t{font-weight:600;line-height:1.4}
+.pub .au{font-size:14.5px;color:var(--soft);margin-top:3px}
+.pub .au b{color:var(--ink);font-weight:600}
+.pub .ve{font-size:14.5px;color:var(--soft);font-style:italic}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btns a,.btns button,.btns span{font:600 11.5px/1 'Geist Mono',monospace;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+.btns a:hover,.btns button:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+.btns button[aria-expanded="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.btns span.soon{color:var(--faint);cursor:default;border-style:dashed}
+.abs{margin-top:14px;display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:12px}
+.abs[hidden]{display:none}
+.abs>div{padding:14px 16px;border-radius:8px;background:var(--card);border:1px solid var(--rule);font-size:14.5px;line-height:1.6}
+.abs>div.test{background:var(--gold-bg);border-color:#EEDDB0}
+.abs h4{font:600 11px/1 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.abs .test h4{color:var(--gold)}
+.lead{font-size:14.5px;color:var(--soft);margin-top:6px}
+.lead b{color:var(--ink);font-weight:600}
 
-.rows{list-style:none;border-top:1px solid var(--rule)}
-.rows li{display:grid;grid-template-columns:200px 1fr auto;gap:24px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.rows .when,.rows .note{color:var(--faint)}
-.rows .what{font:400 1.25rem/1.35 var(--serif)}
-.sub{margin-top:64px}
+/* projects */
 
-footer{position:relative;z-index:2;display:flex;justify-content:space-between;color:var(--faint);padding:110px 0 36px}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;color:inherit}
+a.pj:hover{text-decoration:none;border-color:#B9C6EE}
+.pj .pic{position:relative;aspect-ratio:16/8;background:#EEF1EC;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pj .pic img{width:100%;height:100%;object-fit:cover}
+.pj .pic img.fit{object-fit:contain;background:#fff;padding:6px 0}
+.pj .pic .word{font:italic 500 30px var(--serif);color:var(--blue);opacity:.75}
+.pj .pic .hint{position:absolute;right:8px;top:8px;font:600 10px/1 'Geist Mono',monospace;letter-spacing:.06em;padding:4px 6px;border-radius:3px;background:rgba(24,33,43,.72);color:#fff;transition:opacity .2s}
+.pj.playing .hint{opacity:0}
+.pj .bd{padding:14px 16px 16px}
+.pj h3{font-size:15.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.pj h3 small{font:600 11.5px/2 'Geist Mono',monospace;color:var(--faint)}
+.pj p{font-size:14px;color:var(--soft);margin-top:4px;line-height:1.55}
 
-@media (max-width:900px){
-  .top{flex-direction:column;align-items:flex-start;gap:12px}
-  .hero{grid-template-columns:1fr;margin-top:-110px;padding-top:230px;min-height:auto;gap:44px;align-items:start}
-  .intro .face{width:72px;height:72px}
-  .about,.study{grid-template-columns:1fr;gap:28px}
-  .pair{grid-template-columns:1fr;gap:20px}
-  .gallery{grid-template-columns:1fr;gap:36px}
-  .rows li{grid-template-columns:1fr;gap:4px}
-  section{padding-top:80px}
-  .paint{width:240%;left:-70%}
+/* education */
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:150px 1fr auto;gap:16px;padding:9px 0;border-bottom:1px dashed var(--rule);font-size:15.5px}
+.rows li:last-child{border-bottom:0}
+.rows .when{font:600 12.5px/1.9 'Geist Mono',monospace;color:var(--faint)}
+.rows .note{font-size:14px;color:var(--soft)}
+h3.sub{font:600 16px var(--serif);margin:26px 0 8px}
+
+.side nav a{position:relative;padding-left:12px}
+.side nav a::before{content:"";position:absolute;left:0;top:50%;width:3px;height:0;background:var(--blue);border-radius:2px;transform:translateY(-50%);transition:height .2s}
+.side nav a.on{color:var(--ink);font-weight:500}
+.side nav a.on::before{height:14px}
+.copy{margin-left:auto;font:600 10.5px/1 'Geist Mono',monospace;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--soft);cursor:pointer}
+.copy:hover{border-color:var(--blue);color:var(--blue)}
+.copy.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.bars{margin-top:12px;display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:118px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;color:var(--soft)}
+.bar i{display:block;height:8px;border-radius:4px;background:#EADBB4;overflow:hidden}
+.bar i b{display:block;height:100%;width:0;border-radius:4px;background:var(--gold);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.bar i b.base{background:#B9A57A}
+.bar span:last-child{font:600 12px 'Geist Mono',monospace;color:var(--ink);text-align:right}
+.abs:not([hidden]) .bar i b{width:var(--w)}
+@media (prefers-reduced-motion:reduce){.bar i b{transition:none}}
+footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:18px;font-size:13.5px;color:var(--faint);display:flex;justify-content:space-between}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;gap:28px;padding:0 20px 32px}
+  .side{position:static;display:block}
+
+  .side h1{margin-top:14px;font-size:26px}
+  .side .role{grid-column:1/-1;margin-top:14px}
+  .side ul,.side nav{grid-column:1/-1}
+  .side nav{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+  .cover{height:200px}
+  .cover-line{font-size:18px;right:20px;bottom:16px}
+  .side{margin-top:-58px}
+  .side .face{width:104px;height:104px;border-width:5px}
+  main{padding-top:8px}
+  .side nav a{padding-left:0}
+  .side nav a::before{display:none}
+  .sky{height:170px}
+  .sky-num{font-size:76px;right:6%}
+  .refl{top:164px;right:6%}
+  .sea-half{height:210px}
+  .sea-l{font-size:19px}
+  .grain{height:380px}
+  .sky-cap{max-width:15ch;font-size:13px}
+  .pub{grid-template-columns:1fr;gap:6px}
+  .badge{justify-self:start;padding:5px 8px}
+  .abs,.proj{grid-template-columns:1fr}
+  .rows li{grid-template-columns:1fr;gap:0}
 }
-@media (min-width:901px) and (max-width:1180px){.gallery{grid-template-columns:repeat(2,1fr)}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="dust" aria-hidden="true"></div>
+<header class="cover"><p class="cover-line">The <em>fish</em> behind the pattern.</p><div class="rays" aria-hidden="true"><i></i><i></i><i></i><i></i></div><canvas class="sea" id="sea" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div></header>
+<div class="wrap">
 
-<header class="top pad">
-  <a class="me" href="#">Yihang Hu</a>
-  <nav class="mono" aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a class="on" href="#cv">Education</a></nav>
-</header>
+<aside class="side">
+  <img class="face" src="img/avatar.svg" alt="Line drawing of Yihang Hu in a sweater" width="150" height="150">
+  <h1>Yihang Hu</h1>
+  <span class="zh" lang="zh">胡一航</span>
+  <p class="role">Data science undergraduate at SUSTech. Applying to graduate programs for fall 2027.</p>
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Shenzhen, China</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10l9-6 9 6-9 6-9-6z"/><path d="M7 12.5V17c3 2 7 2 10 0v-4.5"/></svg>SUSTech, UC San Diego</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:yihanghu2004@gmail.com">yihanghu2004@gmail.com</a><button class="copy" type="button" data-copy="yihanghu2004@gmail.com" aria-label="Copy email address">Copy</button></li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><a href="https://github.com/YihangHu2004">YihangHu2004</a></li>
+  </ul>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#publications">Research</a><a href="#projects">Projects</a><a href="#education">Education</a></nav>
+</aside>
 
 <main>
-<div class="hero pad">
-  <svg class="paint" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="38"/><feGaussianBlur stdDeviation="1.2"/></filter>
-      <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="60"/></filter>
-      <radialGradient id="hair" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="#4A52BE"/><stop offset=".6" stop-color="#3D44AE"/><stop offset="1" stop-color="#353CA2"/></radialGradient>
-      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A63D6" stop-opacity=".55"/><stop offset=".5" stop-color="#5A63D6" stop-opacity="0"/></linearGradient>
-    </defs>
-    <ellipse cx="820" cy="470" rx="380" ry="250" fill="#EBA9A4" opacity=".28" filter="url(#soft)"/>
-    <ellipse cx="1180" cy="760" rx="160" ry="110" fill="#C9303A" opacity=".22" filter="url(#soft)"/>
-    <g filter="url(#rough)">
-      <path d="M-80 -60 L760 -60 C690 40 600 90 560 210 C520 330 600 430 520 560 C450 670 300 700 250 820 C215 905 240 980 200 1060 L-80 1060 Z" fill="url(#hair)"/>
-      <path d="M-80 -60 L760 -60 C690 40 600 90 560 210 C520 330 600 430 520 560 C450 670 300 700 250 820 C215 905 240 980 200 1060 L-80 1060 Z" fill="url(#sheen)"/>
-      <path d="M1680 120 C1500 160 1420 260 1430 380 C1440 520 1560 560 1540 700 C1525 800 1440 860 1470 1060 L1680 1060 Z" fill="url(#hair)" opacity=".9"/>
-    </g>
-  </svg>
-  <canvas class="sea" id="sea" aria-hidden="true"></canvas>
-  <div class="intro">
-    <img class="face" src="img/avatar.svg" alt="Line drawing of Yihang Hu in a sweater" width="84" height="84">
-    <h1>Yihang <em>Hu</em></h1>
-    <span class="zh" lang="zh">胡一航</span>
-    <p class="role">Data science undergraduate at SUSTech, applying to graduate programs for fall 2027.</p>
-    <div class="links mono">
-      <a class="fill" href="mailto:yihanghu2004@gmail.com">Email me</a>
-      <a href="https://github.com/YihangHu2004">GitHub</a>
-    </div>
-  </div>
-  <aside class="index" aria-label="Selected research">
-    <p class="tag">I build the tests that show whether a model does what its numbers claim, checked against real measurements.</p>
-    <div class="head mono"><span>Selected research</span><span>2026</span></div>
-    <ol class="mono">
-      <li><a href="#r1"><span class="n">01</span><span>miRNA perturbation benchmark</span><span class="dot"></span></a></li>
-      <li><a href="#r2"><span class="n">02</span><span>Energy-burden map audit</span><span class="dot"></span></a></li>
-      <li><a href="#r3"><span class="n">03</span><span>DeepClaw research agent</span><span class="dot"></span></a></li>
-    </ol>
-    <a class="mail mono" href="mailto:yihanghu2004@gmail.com">yihanghu2004@gmail.com</a>
-  </aside>
-</div>
+  <section id="about" class="about">
+    <h2>About me</h2>
+    <p>I am a final-year undergraduate in Data Science and Big Data Technology at the Southern University of Science and Technology (SUSTech), and an exchange student at UC San Diego in fall 2026.</p>
+    <p>My research is on the evaluation of machine learning models in scientific and public-sector settings. I am interested in whether a model that performs well on its standard metric actually captures the behaviour it is meant to measure, and in designing evaluations grounded in experimental or administrative data that can answer that question. I have worked on this in three settings: perturbation-based benchmarking of miRNA target-site predictors with Prof. Caizhi Liao, an audit of the federal LEAD energy-burden tool against utility arrears records with Prof. Emily Aiken, and source-grounded LLM research agents with Prof. Linyi Yang.</p>
+    <p>I release code and data that reproduce the results of each study. I am applying to graduate programs in data science and computational biology for fall 2027.</p>
+    <div class="interests" aria-label="Research interests"><span>Model evaluation and benchmarking</span><span>Computational biology</span><span>Algorithmic auditing</span><span>Reliable LLM agents</span></div>
+  </section>
 
-<section id="about" class="pad">
-  <div class="label mono"><span>About</span><span>Shenzhen, China</span></div>
-  <div class="about">
-    <dl class="mono">
-      <dt>Now</dt><dd>SUSTech, final year</dd>
-      <dt>Fall 26</dt><dd>UC San Diego, exchange</dd>
-      <dt>Email</dt><dd><a href="mailto:yihanghu2004@gmail.com">yihanghu2004@gmail.com</a></dd>
-      <dt>Into</dt><dd>Computational biology<br>AI for science<br>Trustworthy LLM agents<br>Model evaluation</dd>
-    </dl>
-    <div class="body">
-      <p>My projects come from different fields but start from the same question: a model scores well, but does it do the job it was built for?</p>
-      <p>I design a test against real measurements that answers that, then work on whatever the test exposes. In practice, that meant showing that a standard miRNA benchmark rewards a simple seed-match shortcut and building a better one; checking a federal energy-burden map against utility arrears records to find who it misses; and making an LLM research agent back every claim with a stored source.</p>
-      <p>Every study comes with code that regenerates its numbers.</p>
-    </div>
-  </div>
-</section>
+  
 
-<section id="research" class="pad">
-  <div class="label mono"><span>Research</span><span>03 studies</span></div>
+  
 
-  <article class="study" id="r1">
-    <div>
-      <h3>Beyond <em>Binding</em></h3>
-      <dl class="mono"><dt>Year</dt><dd>2026</dd><dt>Field</dt><dd>Computational biology</dd><dt>With</dt><dd>Prof. Caizhi Liao</dd><dt>At</dt><dd>Shenzhen Univ. of Advanced Technology</dd></dl>
-    </div>
-    <div>
-      <p class="full">Defining and Benchmarking Site-Level Perturbation Response in miRNA Target-Site Predictors</p>
-      <p class="venue">Y. Hu, C. Liao. Preprint on bioRxiv.</p>
-      <div class="pair">
-        <div><span class="mono">The usual measure</span><p>Can a predictor tell a binding site from a non-binding one?</p></div>
-        <div class="test"><span class="mono">The test I built</span><p>Whether its score changes the right way when the site is mutated, for seven predictors against three experimental resources. Conventional metrics mostly rewarded a shortcut: a plain seed-match lookup reaches 0.950 concordance. After controlling for it, no predictor was strong on all four capabilities.</p></div>
+  <section id="publications">
+    <h2>Research</h2>
+
+    <article class="pub" id="p1">
+      <span class="badge">bioRxiv</span>
+      <div>
+        <p class="t">Defining and Benchmarking Site-Level Perturbation Response in miRNA Target-Site Predictors</p>
+        <p class="au"><b>Yihang Hu</b>, Caizhi Liao</p>
+        <p class="ve">Preprint, 2026. Shenzhen University of Advanced Technology.</p>
+        <div class="btns">
+          <button type="button" aria-expanded="false" aria-controls="a1">Abs</button>
+          <a href="https://doi.org/10.64898/2026.12.09.772473">bioRxiv</a>
+          <a href="https://github.com/YihangHu2004/mirna-perturbation-benchmark">Code</a>
+          <a href="https://doi.org/10.5281/zenodo.24747041">Zenodo</a>
+        </div>
+        <div class="abs" id="a1" hidden>
+          <div><h4>The usual measure</h4>Can a predictor tell a binding site from a non-binding one?</div>
+          <div class="test"><h4>The test I built</h4>Whether its score changes the right way when the site is mutated, for seven predictors against three experimental resources. Conventional metrics mostly rewarded a shortcut: a plain seed-match lookup reaches 0.950 concordance. After controlling for it, no predictor was strong on all four capabilities.<div class="bars" aria-label="Concordance reached by a seed-match lookup alone"><div class="bar"><span>Seed-match lookup</span><i><b style="--w:95%"></b></i><span>0.950</span></div></div></div>
+        </div>
       </div>
-      <div class="more mono"><a href="https://github.com/YihangHu2004/mirna-perturbation-benchmark">Code and results</a><a href="https://doi.org/10.5281/zenodo.24747041">Zenodo</a></div>
-    </div>
-  </article>
+    </article>
 
-  <article class="study" id="r2">
-    <div>
-      <h3>Who the map <em>misses</em></h3>
-      <dl class="mono"><dt>Year</dt><dd>2026</dd><dt>Field</dt><dd>Policy data</dd><dt>With</dt><dd>Prof. Emily Aiken</dd><dt>At</dt><dd>UC San Diego</dd></dl>
-    </div>
-    <div>
-      <p class="full">Who Does the Energy-Burden Map Miss? Auditing the Federal LEAD Tool with Utility Arrears Records</p>
-      <p class="venue">Y. Hu. Independent research paper, DSC 190.</p>
-      <div class="pair">
-        <div><span class="mono">The usual measure</span><p>Modeled energy burden: the map targets the 20% of census tracts where it is highest.</p></div>
-        <div class="test"><span class="mono">The test I built</span><p>Checked against utility arrears records, that screen misses 52% of high-arrears tracts across 2,810 Southern California Edison tracts, and misses some communities more (61% vs 44%). Ranking by income alone cuts the miss rate to 34%.</p></div>
+    <article class="pub" id="p2">
+      <span class="badge">Paper</span>
+      <div>
+        <p class="t">Who Does the Energy-Burden Map Miss? Auditing the Federal LEAD Tool with Utility Arrears Records</p>
+        <p class="au"><b>Yihang Hu</b>. Advised by Prof. Emily Aiken</p>
+        <p class="ve">Independent research paper, DSC 190, UC San Diego, 2026.</p>
+        <div class="btns">
+          <button type="button" aria-expanded="false" aria-controls="a2">Abs</button>
+          <a href="https://github.com/YihangHu2004/who-does-the-energy-burden-map-miss">Code</a>
+        </div>
+        <div class="abs" id="a2" hidden>
+          <div><h4>The usual measure</h4>Modeled energy burden: the map targets the 20% of census tracts where it is highest.</div>
+          <div class="test"><h4>The test I built</h4>Checked against utility arrears records, that screen misses 52% of high-arrears tracts across 2,810 Southern California Edison tracts, and misses some communities more (61% vs 44%). Ranking by income alone cuts the miss rate to 34%.<div class="bars" aria-label="Share of high-arrears tracts missed"><div class="bar"><span>Federal screen</span><i><b class="base" style="--w:52%"></b></i><span>52%</span></div><div class="bar"><span>Income ranking</span><i><b style="--w:34%"></b></i><span>34%</span></div></div></div>
+        </div>
       </div>
-      <div class="more mono"><a href="https://github.com/YihangHu2004/who-does-the-energy-burden-map-miss">Replication code</a></div>
-    </div>
-  </article>
+    </article>
 
-  <article class="study" id="r3">
-    <div>
-      <h3>Deep<em>Claw</em></h3>
-      <dl class="mono"><dt>Year</dt><dd>2026</dd><dt>Field</dt><dd>Trustworthy LLM agents</dd><dt>With</dt><dd>Prof. Linyi Yang</dd><dt>At</dt><dd>SUSTech</dd></dl>
-    </div>
-    <div>
-      <p class="full">A research agent that has to show its sources</p>
-      <p class="venue">Course research project, project lead.</p>
-      <div class="pair">
-        <div><span class="mono">The usual measure</span><p>Does the literature review and research plan read well?</p></div>
-        <div class="test"><span class="mono">The test I built</span><p>Every material claim must point to a stored source excerpt before a stage can pass. In a 5-paper pilot, 4.2% of claims were unsupported, against 10.1% for a plain LLM.</p></div>
+    <article class="pub" id="p3">
+      <span class="badge alt">Software</span>
+      <div>
+        <p class="t">DeepClaw: a research agent that has to show its sources</p>
+        <p class="au"><b>Yihang Hu</b> (project lead). Advised by Prof. Linyi Yang</p>
+        <p class="ve">Course research project, SUSTech, 2026.</p>
+        <div class="btns">
+          <button type="button" aria-expanded="false" aria-controls="a3">Abs</button>
+          <a href="https://github.com/YihangHu2004/openclaw-deepclaw">Code</a>
+          <a href="https://github.com/YihangHu2004/openclaw-deepclaw#quick-start">Quick start</a>
+        </div>
+        <div class="abs" id="a3" hidden>
+          <div><h4>The usual measure</h4>Does the literature review and research plan read well?</div>
+          <div class="test"><h4>The test I built</h4>Every material claim must point to a stored source excerpt before a stage can pass. In a 5-paper pilot, 4.2% of claims were unsupported, against 10.1% for a plain LLM.<div class="bars" aria-label="Share of unsupported claims"><div class="bar"><span>Plain LLM</span><i><b class="base" style="--w:50.5%"></b></i><span>10.1%</span></div><div class="bar"><span>DeepClaw</span><i><b style="--w:21%"></b></i><span>4.2%</span></div></div></div>
+        </div>
       </div>
-      <div class="more mono"><a href="https://github.com/YihangHu2004/openclaw-deepclaw">GitHub</a><a href="https://github.com/YihangHu2004/openclaw-deepclaw#quick-start">Quick start</a></div>
-    </div>
-  </article>
-</section>
+    </article>
+  </section>
 
-<section id="projects" class="pad">
-  <div class="label mono"><span>Projects</span><span>06 works</span></div>
-  <div class="gallery">
-    <a class="tile" href="https://github.com/YihangHu2004/Intelligent-Scissors">
-      <div class="pic"><img src="img/scissors.gif" alt="Live-wire contour snapping to the edge of a coffee cup" loading="lazy"></div>
-      <div class="cap mono"><span class="n">01</span><span>Intelligent Scissors</span><span class="y">2025</span></div>
-      <p>Live-wire segmentation in plain Java. A lazy, resumable Dijkstra cut click-to-wire latency on 4 MP images from 1.74 s to 63 ms.</p>
-    </a>
-    <a class="tile" href="https://github.com/YihangHu2004/cartpole">
-      <div class="pic"><img src="img/rl.gif" alt="Three reinforcement learning agents balancing a pole under sensor noise" loading="lazy"></div>
-      <div class="cap mono"><span class="n">02</span><span>DQN vs PPO vs A2C</span><span class="y">2025</span></div>
-      <p>Three deep RL agents from scratch, compared across five seeds, sensor noise and a harder task. Team of three; I owned PPO.</p>
-    </a>
-    <a class="tile" href="https://github.com/YihangHu2004/DeepLearning-meteorite-identification">
-      <div class="pic"><span class="word">Meteorite</span></div>
-      <div class="cap mono"><span class="n">03</span><span>Meteorite classification</span><span class="y">2026</span></div>
-      <p>A ResNet-101 and ViT-B/16 hybrid with background masking and 211 mined hard negatives. Kaggle F1 0.835.</p>
-    </a>
-    <div class="tile">
-      <div class="pic"><span class="word">Tutor</span></div>
-      <div class="cap mono"><span class="n">04</span><span>Multi-agent tutoring system</span><span class="y">2025</span></div>
-      <p>Orchestrator, tutor and evaluator agents, fine-tuned with synthesized SFT data, DPO and LoRA. NLP capstone.</p>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="proj">
+      <a class="pj" href="https://github.com/YihangHu2004/Intelligent-Scissors">
+        <div class="pic"><span class="hint">GIF</span><img src="img/scissors.jpg" data-gif="img/scissors.gif" alt="Live-wire contour snapping to the edge of a coffee cup" loading="lazy"></div>
+        <div class="bd"><h3>Intelligent Scissors <small>2025</small></h3><p>Live-wire segmentation in plain Java. A lazy, resumable Dijkstra cut click-to-wire latency on 4 MP images from 1.74 s to 63 ms.</p></div>
+      </a>
+      <a class="pj" href="https://github.com/YihangHu2004/cartpole">
+        <div class="pic"><span class="hint">GIF</span><img src="img/rl.jpg" data-gif="img/rl.gif" alt="Three reinforcement learning agents balancing a pole under sensor noise" loading="lazy"></div>
+        <div class="bd"><h3>DQN vs PPO vs A2C <small>2025</small></h3><p>Three deep RL agents from scratch, compared across five seeds, sensor noise and a harder task. Team of three; I owned PPO.</p></div>
+      </a>
+      <a class="pj" href="https://github.com/YihangHu2004/eeg-dsp-rt">
+        <div class="pic"><img class="fit" src="img/eeg.jpg" alt="EEG power spectrum before and after filtering, with the 60 Hz powerline peak removed" loading="lazy"></div>
+        <div class="bd"><h3>Real-time EEG signal processing <small>2026</small></h3><p>An allocation-free C++17 engine that filters 64-channel EEG and computes sliding-FFT band power in 118 µs per 100 ms frame. Filter output is bit-identical to SciPy.</p></div>
+      </a>
+      <a class="pj" href="https://github.com/YihangHu2004/DeepLearning-meteorite-identification">
+        <div class="pic"><span class="word">Meteorite</span></div>
+        <div class="bd"><h3>Meteorite classification <small>2026</small></h3><p>A ResNet-101 and ViT-B/16 hybrid with background masking and 211 mined hard negatives. Kaggle F1 0.835.</p></div>
+      </a>
+      <div class="pj">
+        <div class="pic"><span class="word">Tutor</span></div>
+        <div class="bd"><h3>Multi-agent tutoring system <small>2025</small></h3><p>Orchestrator, tutor and evaluator agents, fine-tuned with synthesized SFT data, DPO and LoRA. NLP capstone.</p></div>
+      </div>
+      <div class="pj">
+        <div class="pic"><span class="word">Hadoop</span></div>
+        <div class="bd"><h3>High-frequency factors <small>2025</small></h3><p>A MapReduce pipeline for stock factors with custom secondary sorting and byte-level comparators, about 30% less CPU.</p></div>
+      </div>
+      
     </div>
-    <div class="tile">
-      <div class="pic"><span class="word">Hadoop</span></div>
-      <div class="cap mono"><span class="n">05</span><span>High-frequency factors</span><span class="y">2025</span></div>
-      <p>A MapReduce pipeline for stock factors with custom secondary sorting and byte-level comparators, about 30% less CPU.</p>
-    </div>
-    <a class="tile" href="survival-analysis.html">
-      <div class="pic"><span class="word">Churn</span></div>
-      <div class="cap mono"><span class="n">06</span><span>Survival analysis</span><span class="y">Post</span></div>
-      <p>Kaplan-Meier, Cox and AFT models in PySpark, written up as a blog post.</p>
-    </a>
-  </div>
-</section>
+  </section>
 
-<section id="cv" class="pad">
-  <div class="label mono"><span>Education</span><span></span></div>
-  <ul class="rows">
-    <li><span class="when mono">2023 – 2027</span><span class="what">B.S. Data Science and Big Data Technology, Southern University of Science and Technology</span><span class="note mono">GPA 3.80</span></li>
-    <li><span class="when mono">Fall 2026</span><span class="what">Exchange student, University of California, San Diego</span><span class="note mono"></span></li>
-    <li><span class="when mono">Summer 2025</span><span class="what">Exchange student, University of California, Berkeley</span><span class="note mono">GPA 3.85</span></li>
-  </ul>
-  <div class="label mono sub"><span>Honors</span><span></span></div>
-  <ul class="rows">
-    <li><span class="when mono">2023–24 / 24–25 / 25–26</span><span class="what">Outstanding Student Scholarship, SUSTech</span><span class="note mono">3 years</span></li>
-  </ul>
-</section>
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="rows">
+      <li><span class="when">2023 – 2027</span><span>B.S. Data Science and Big Data Technology, Southern University of Science and Technology</span><span class="note">GPA 3.80</span></li>
+      <li><span class="when">Fall 2026</span><span>Exchange student, University of California, San Diego</span><span class="note"></span></li>
+      <li><span class="when">Summer 2025</span><span>Exchange student, University of California, Berkeley</span><span class="note">GPA 3.85</span></li>
+    </ul>
+    <h3 class="sub">Honors</h3>
+    <ul class="rows">
+      <li><span class="when">2023–24 / 24–25 / 25–26</span><span>Outstanding Student Scholarship, SUSTech</span><span class="note">3 years</span></li>
+    </ul>
+  </section>
 </main>
 
-<footer class="pad mono"><span>Yihang Hu, 2026</span><a href="mailto:yihanghu2004@gmail.com">yihanghu2004@gmail.com</a></footer>
+<footer><span>Yihang Hu, 2026</span><a href="mailto:yihanghu2004@gmail.com">yihanghu2004@gmail.com</a></footer>
+</div>
+
+<script>
+document.querySelectorAll('.btns button[aria-controls]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var box=document.getElementById(b.getAttribute('aria-controls'));
+    var open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!open));
+    box.hidden=open;
+    if(!open){box.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.dataset.src;i.removeAttribute('data-src')})}
+  });
+});
+</script>
+<script>
+(function(){
+  // copy email
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){
+        b.textContent='Copied';b.classList.add('done');
+        setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1600);
+      });
+    });
+  });
+  // play project GIFs on hover or focus; always play on touch screens
+  var touch=matchMedia('(hover:none)').matches;
+  document.querySelectorAll('img[data-gif]').forEach(function(img){
+    var still=img.getAttribute('src'),card=img.closest('.pj');
+    function on(){img.src=img.dataset.gif;card.classList.add('playing')}
+    function off(){img.src=still;card.classList.remove('playing')}
+    if(touch){on();return}
+    card.addEventListener('mouseenter',on);card.addEventListener('mouseleave',off);
+    card.addEventListener('focus',on);card.addEventListener('blur',off);
+  });
+  // highlight the section you are reading in the sidebar
+  var links={};document.querySelectorAll('.side nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){Object.values(links).forEach(function(a){a.classList.remove('on')});var a=links[e.target.id];a&&a.classList.add('on')}
+  })},{rootMargin:'-30% 0px -60% 0px'});
+  Object.keys(links).forEach(function(id){var el=document.getElementById(id);el&&io.observe(el)});
+})();
+</script>
 <script src="js/sea.js"></script>
 </body>
 </html>
