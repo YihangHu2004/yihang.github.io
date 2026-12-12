@@ -131,8 +131,11 @@ a.pj:hover{text-decoration:none;border-color:#B9C6EE}
 .pj .pic img{width:100%;height:100%;object-fit:cover}
 .pj .pic img.fit{object-fit:contain;background:#fff;padding:6px 0}
 .pj .pic .word{font:italic 500 30px var(--serif);color:var(--blue);opacity:.75}
-.pj .pic .hint{position:absolute;right:8px;top:8px;font:600 10px/1 'Geist Mono',monospace;letter-spacing:.06em;padding:4px 6px;border-radius:3px;background:rgba(24,33,43,.72);color:#fff;transition:opacity .2s}
-.pj.playing .hint{opacity:0}
+.pj .pic.dots{background:radial-gradient(120% 140% at 25% 0%,#5361DA 0%,#2F39AC 38%,#1B2072 72%,#121552 100%);isolation:isolate}
+.pj .pic.dots::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(130% 110% at 50% 35%,transparent 55%,rgba(8,10,40,.45))}
+.pj .pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.pj .pic img.gif{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity .25s}
+.pj.playing .pic img.gif{opacity:1}
 .pj .bd{padding:14px 16px 16px}
 .pj h3{font-size:15.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
 .pj h3 small{font:600 11.5px/2 'Geist Mono',monospace;color:var(--faint)}
@@ -286,27 +289,27 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:18px;font-s
     <h2>Projects</h2>
     <div class="proj">
       <a class="pj" href="https://github.com/YihangHu2004/Intelligent-Scissors">
-        <div class="pic"><span class="hint">GIF</span><img src="img/scissors.jpg" data-gif="img/scissors.gif" alt="Live-wire contour snapping to the edge of a coffee cup" loading="lazy"></div>
+        <div class="pic"><img src="img/scissors.jpg" alt="Live-wire contour snapping to the edge of a coffee cup" loading="lazy"><img class="gif" data-gif="img/scissors.gif" alt=""></div>
         <div class="bd"><h3>Intelligent Scissors <small>2025</small></h3><p>Live-wire segmentation in plain Java. A lazy, resumable Dijkstra cut click-to-wire latency on 4 MP images from 1.74 s to 63 ms.</p></div>
       </a>
       <a class="pj" href="https://github.com/YihangHu2004/cartpole">
-        <div class="pic"><span class="hint">GIF</span><img src="img/rl.jpg" data-gif="img/rl.gif" alt="Three reinforcement learning agents balancing a pole under sensor noise" loading="lazy"></div>
+        <div class="pic"><img src="img/rl.jpg" alt="Three reinforcement learning agents balancing a pole under sensor noise" loading="lazy"><img class="gif" data-gif="img/rl.gif" alt=""></div>
         <div class="bd"><h3>DQN vs PPO vs A2C <small>2025</small></h3><p>Three deep RL agents from scratch, compared across five seeds, sensor noise and a harder task. Team of three; I owned PPO.</p></div>
       </a>
       <a class="pj" href="https://github.com/YihangHu2004/eeg-dsp-rt">
-        <div class="pic"><img class="fit" src="img/eeg.jpg" alt="EEG power spectrum before and after filtering, with the 60 Hz powerline peak removed" loading="lazy"></div>
+        <div class="pic dots"><canvas data-thumb="eeg" role="img" aria-label="Dot-matrix drawing of five EEG channels, noisy on the left and filtered on the right"></canvas></div>
         <div class="bd"><h3>Real-time EEG signal processing <small>2026</small></h3><p>An allocation-free C++17 engine that filters 64-channel EEG and computes sliding-FFT band power in 118 µs per 100 ms frame. Filter output is bit-identical to SciPy.</p></div>
       </a>
       <a class="pj" href="https://github.com/YihangHu2004/DeepLearning-meteorite-identification">
-        <div class="pic"><span class="word">Meteorite</span></div>
+        <div class="pic dots"><canvas data-thumb="meteorite" role="img" aria-label="Dot-matrix drawing of a cratered meteorite with a burning trail"></canvas></div>
         <div class="bd"><h3>Meteorite classification <small>2026</small></h3><p>A ResNet-101 and ViT-B/16 hybrid with background masking and 211 mined hard negatives. Kaggle F1 0.835.</p></div>
       </a>
       <div class="pj">
-        <div class="pic"><span class="word">Tutor</span></div>
+        <div class="pic dots"><canvas data-thumb="tutor" role="img" aria-label="Dot-matrix drawing of three connected agents passing messages"></canvas></div>
         <div class="bd"><h3>Multi-agent tutoring system <small>2025</small></h3><p>Orchestrator, tutor and evaluator agents, fine-tuned with synthesized SFT data, DPO and LoRA. NLP capstone.</p></div>
       </div>
       <div class="pj">
-        <div class="pic"><span class="word">Hadoop</span></div>
+        <div class="pic dots"><canvas data-thumb="hadoop" role="img" aria-label="Dot-matrix drawing of a high-frequency price series with a smoothed factor line"></canvas></div>
         <div class="bd"><h3>High-frequency factors <small>2025</small></h3><p>A MapReduce pipeline for stock factors with custom secondary sorting and byte-level comparators, about 30% less CPU.</p></div>
       </div>
       
@@ -352,16 +355,16 @@ document.querySelectorAll('.btns button[aria-controls]').forEach(function(b){
       });
     });
   });
-  // play project GIFs on hover or focus; always play on touch screens
-  var touch=matchMedia('(hover:none)').matches;
-  document.querySelectorAll('img[data-gif]').forEach(function(img){
-    var still=img.getAttribute('src'),card=img.closest('.pj');
-    function on(){img.src=img.dataset.gif;card.classList.add('playing')}
-    function off(){img.src=still;card.classList.remove('playing')}
-    if(touch){on();return}
-    card.addEventListener('mouseenter',on);card.addEventListener('mouseleave',off);
-    card.addEventListener('focus',on);card.addEventListener('blur',off);
-  });
+  // on desktop, fade the real GIF in over its still while the card is on screen (loaded on first view);
+  // on touch screens keep the still, so phones never download the GIFs
+  if(!matchMedia('(hover:none)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var gio=new IntersectionObserver(function(es){es.forEach(function(e){
+      var img=e.target,card=img.closest('.pj');
+      if(e.isIntersecting){if(!img.getAttribute('src'))img.src=img.dataset.gif;card.classList.add('playing')}
+      else card.classList.remove('playing');
+    })},{threshold:.25});
+    document.querySelectorAll('img[data-gif]').forEach(function(img){gio.observe(img)});
+  }
   // highlight the section you are reading in the sidebar
   var links={};document.querySelectorAll('.side nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
@@ -371,5 +374,6 @@ document.querySelectorAll('.btns button[aria-controls]').forEach(function(b){
 })();
 </script>
 <script src="js/sea.js"></script>
+<script src="js/thumbs.js"></script>
 </body>
 </html>
