@@ -9,9 +9,12 @@
 <meta property="og:title" content="Yihang Hu">
 <meta property="og:description" content="Data science at SUSTech. Tests that check whether a model does what its numbers claim.">
 <meta property="og:url" content="https://yihanghu.me/">
-<meta property="og:image" content="https://yihanghu.me/img/avatar.svg">
+<meta property="og:image" content="https://yihanghu.me/img/og-avatar.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +35,10 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* sidebar */
 .side{position:sticky;top:24px;align-self:start;margin-top:-86px}
-.side .face{width:160px;height:160px;border-radius:50%;background:#E3E9FB;display:block;border:6px solid var(--paper);box-shadow:0 14px 30px -12px rgba(18,21,82,.45);position:relative;z-index:2}
+.side .face{width:160px;height:160px;border-radius:50%;background:#121552;display:block;border:6px solid var(--paper);box-shadow:0 14px 30px -12px rgba(18,21,82,.45);position:relative;z-index:2;overflow:hidden;cursor:pointer}
+.side .face img,.side .face canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%}
+.side .face canvas{opacity:0;transition:opacity .2s ease}
+.side .face.ready canvas{opacity:1}
 main{padding-top:48px}
 .side h1{font:600 30px/1.15 var(--serif);margin-top:20px;letter-spacing:-.01em}
 .side .zh{display:block;color:var(--soft);font-size:15px;margin-top:2px;letter-spacing:.12em}
@@ -201,7 +207,10 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:18px;font-s
 <div class="wrap">
 
 <aside class="side">
-  <img class="face" src="img/avatar.svg" alt="Line drawing of Yihang Hu in a sweater" width="150" height="150">
+  <div class="face" id="avatar" role="img" aria-label="Halftone dot-matrix portrait of Yihang Hu">
+    <img src="img/avatar.png" alt="Halftone dot-matrix portrait of Yihang Hu" width="160" height="160">
+    <canvas aria-hidden="true"></canvas>
+  </div>
   <h1>Yihang Hu</h1>
   <span class="zh" lang="zh">胡一航</span>
   <p class="role">Data science undergraduate at SUSTech. Applying to graduate programs for fall 2027.</p>
@@ -375,5 +384,6 @@ document.querySelectorAll('.btns button[aria-controls]').forEach(function(b){
 </script>
 <script src="js/sea.js"></script>
 <script src="js/thumbs.js"></script>
+<script src="js/avatar.js"></script>
 </body>
 </html>
